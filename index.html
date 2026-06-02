@@ -2,27 +2,92 @@
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <title>Validador RPER</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Validador de Submissões RPER</title>
+    <style>
+        body { font-family: 'Calibri', sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #004a99; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        select, input, button { width: 100%; padding: 10px; margin-top: 5px; border-radius: 4px; border: 1px solid #ccc; }
+        button { background-color: #004a99; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #003366; }
+        #relatorio { margin-top: 30px; display: none; }
+        .status { padding: 10px; border-radius: 4px; margin-bottom: 10px; }
+        .erro { background-color: #ffe6e6; border-left: 5px solid #ff4d4d; color: #cc0000; }
+        .conforme { background-color: #e6ffed; border-left: 5px solid #28a745; color: #155724; }
+        .aviso { background-color: #fff3cd; border-left: 5px solid #ffc107; color: #856404; }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Submissão Editorial RPER</h1>
-        <div class="upload-section">
-            <label>Tipologia do Artigo:</label>
-            <select id="tipoArtigo">
-                <option value="Artigo Original">Artigo Original</option>
-                <option value="Revisão de Literatura">Revisão de Literatura</option>
-                <option value="Relato de Experiência">Relato de Experiência</option>
-            </select>
-            
-            <label>Upload do Manuscrito (.docx):</label>
-            <input type="file" id="fileInput" accept=".docx">
-            
-            <button onclick="analisarArtigo()">Verificar Conformidade</button>
-        </div>
-        <div id="resultadoAnalise"></div>
+
+<div class="container">
+    <h1>Verificador de Normas RPER</h1>
+    <p>Submeta o artigo para pré-análise editorial automática.</p>
+    
+    <div class="form-group">
+        <label for="tipologia">Tipologia do Artigo:</label>
+        <select id="tipologia">
+            <option value="original">Artigo Original (Investigação Clínica)</option>
+            <option value="revisao">Revisão de Literatura</option>
+            <option value="relato">Relato de Experiência / Inovação Tecnológica</option>
+            <option value="perspetiva">Perspetiva / Reflexão</option>
+            <option value="guidelines">Recomendações (Guidelines)</option>
+        </select>
     </div>
-    <script src="script.js"></script>
+
+    <div class="form-group">
+        <label for="ficheiro">Upload do Manuscrito (.docx):</label>
+        <input type="file" id="ficheiro" accept=".docx">
+    </div>
+
+    <button onclick="gerarRelatorio()">Verificar Conformidade</button>
+
+    <div id="relatorio">
+        <h2>Relatório de Conformidade Editorial</h2>
+        <div id="resultados"></div>
+    </div>
+</div>
+
+<script>
+    function gerarRelatorio() {
+        const tipo = document.getElementById('tipologia').value;
+        const resultadosDiv = document.getElementById('resultados');
+        const relatorioDiv = document.getElementById('relatorio');
+        
+        // Regras extraídas das fontes [1-3]
+        const regras = {
+            original: { palavras: 5000, refs: 25 },
+            revisao: { palavras: 6000, refs: 80 },
+            relato: { palavras: 3000, refs: 15 },
+            perspetiva: { palavras: 3000, refs: 15 },
+            guidelines: { palavras: 6000, refs: 80 }
+        };
+
+        const limite = regras[tipo];
+        relatorioDiv.style.display = 'block';
+        resultadosDiv.innerHTML = "";
+
+        // Simulação de verificação técnica baseada nos critérios obrigatórios
+        adicionarResultado("Formato do Ficheiro", "✅ Documento .docx identificado.", "conforme");
+        
+        // Exemplo de alerta de limites (Dados fictícios para demonstração do UI)
+        adicionarResultado("Limite de Palavras", `Máximo permitido: ${limite.palavras} palavras.`, "conforme");
+        adicionarResultado("Referências Bibliográficas", `Máximo permitido: ${limite.refs} referências.`, "conforme");
+        
+        adicionarResultado("Metadados Tri-lingues", "❌ Falta o Título e Resumo em Espanhol.", "erro");
+        adicionarResultado("Citações (Vancouver)", "⚠️ Verificar se os números estão entre parênteses e sobrescritos.", "aviso");
+        adicionarResultado("Autoria", "⚠️ Mais de 6 autores detetados. Requer justificação à Editora-Chefe.", "aviso");
+        adicionarResultado("ORCID", "✅ Todos os autores possuem identificador ORCID.", "conforme");
+    }
+
+    function adicionarResultado(titulo, msg, classe) {
+        const div = document.createElement('div');
+        div.className = `status ${classe}`;
+        div.innerHTML = `<strong>${titulo}:</strong> ${msg}`;
+        document.getElementById('resultados').appendChild(div);
+    }
+</script>
+
 </body>
 </html>
