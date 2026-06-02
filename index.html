@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Validador RPER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Submissão Editorial RPER</h1>
+        <div class="upload-section">
+            <label>Tipologia do Artigo:</label>
+            <select id="tipoArtigo">
+                <option value="Artigo Original">Artigo Original</option>
+                <option value="Revisão de Literatura">Revisão de Literatura</option>
+                <option value="Relato de Experiência">Relato de Experiência</option>
+            </select>
+            
+            <label>Upload do Manuscrito (.docx):</label>
+            <input type="file" id="fileInput" accept=".docx">
+            
+            <button onclick="analisarArtigo()">Verificar Conformidade</button>
+        </div>
+        <div id="resultadoAnalise"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
